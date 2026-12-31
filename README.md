@@ -1,5 +1,7 @@
 # 🤖 AI 超级智能体项目（yu-ai-agent）
 
+优化鱼皮智能体项目，涉及 MCP / SKILLS / 智能体工单复杂性处理 / 多客服工单幂等。
+
 基于 Spring Boot 3、Java 21 与 Spring AI 构建的开源企业级 AI 应用与自主规划智能体实战项目，由 [程序员鱼皮](http://dogyupi.com/) 与编程导航团队原创出品，包含「AI 恋爱大师」情感问答应用以及基于 ReAct 模式的自主规划超级智能体 `YuManus`（OpenManus Java 架构实现）。
 
 [![Java](https://img.shields.io/badge/Java-21-orange.svg)](https://www.oracle.com/java/)
