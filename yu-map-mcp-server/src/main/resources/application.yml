@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: yu-map-mcp-server
+  profiles:
+    active: sse
+server:
+  port: 8128
+amap:
+  # 填写高德 Web 服务 Key 后走高德；留空则自动使用免费 OpenStreetMap / OSRM / Open-Meteo
+  api-key: ${AMAP_MAPS_API_KEY:}

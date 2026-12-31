@@ -2,12 +2,8 @@ spring:
   application:
     name: yu-ai-agent
   profiles:
-    active: local
-# 临时注释掉，便于大家开发调试和部署（实际填写 PgVector 数据库信息）
-#  datasource:
-#    url: xxx
-#    username: root
-#    password: 123456
+    # 默认 local。启用知识库持久化：改为 local,pgvector（并先启动 docker compose up -d）
+    active: local,pgvector
   ai:
     dashscope:
       # 需要替换为你自己的 key
@@ -18,23 +14,26 @@ spring:
     ollama:
       base-url: http://localhost:11434
       chat:
-        model: gemma3:1b
-# 临时注释掉，便于大家开发调试和部署（实际需要启动 MCP 服务）
-#    mcp:
-#      client:
-#        sse:
-#          connections:
-#            server1:
-#              url: http://localhost:8127
-#        stdio:
-#          servers-configuration: classpath:mcp-servers.json
-# 临时注释掉，便于大家开发调试和部署（实际需要启动 PgVector 数据库）
-#    vectorstore:
-#      pgvector:
-#        index-type: HNSW
-#        dimensions: 1536
-#        distance-type: COSINE_DISTANCE
-#        max-document-batch-size: 10000 # Optional: Maximum number of documents per batch
+        options:
+          model: qwen2.5:14b
+      embedding:
+        options:
+          model: nomic-embed-text
+    mcp:
+      client:
+        enabled: true
+        request-timeout: 60s
+        sse:
+          connections:
+            # 约会地图 MCP：先启动 yu-map-mcp-server（端口 8128）
+            yu-map-mcp-server:
+              url: http://localhost:8128
+            # 图片搜索 MCP（可选）：启动 yu-image-search-mcp-server 后取消注释
+            # yu-image-search-mcp-server:
+            #   url: http://localhost:8127
+        # stdio 方式可按需开启，配置见 mcp-servers.json
+        # stdio:
+        #   servers-configuration: classpath:mcp-servers.json
 server:
   port: 8123
   servlet:
@@ -60,6 +59,31 @@ knife4j:
 search-api:
   # 需要替换为你自己的 key
   api-key: 你的 API Key
+# 工单回执邮件：本地默认关闭 SMTP，回执写入 tmp/mail-outbox
+# 生产可设 ticket.mail.enabled=true，并配置公司邮箱 SMTP
+ticket:
+  mail:
+    enabled: false
+    from: support@example.com
+  desk:
+    username: kefu
+    password: kefu123
+    extra-username: kefu2
+    extra-password: kefu123
+  timeout:
+    wait-minutes: 10
+    user-prompt-minutes: 3
+    user-close-minutes: 5
+    agent-remind-minutes: 3
+    agent-transfer-minutes: 5
+# spring:
+#   mail:
+#     host: smtp.exmail.qq.com
+#     port: 465
+#     username: your-company@example.com
+#     password: your-smtp-password
+#     properties:
+#       mail.smtp.ssl.enable: true
 # 修改日志级别，查看 Spring AI 更多调用细节
 logging:
   level:

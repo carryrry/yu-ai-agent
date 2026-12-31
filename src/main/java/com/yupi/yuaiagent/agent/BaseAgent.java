@@ -133,8 +133,10 @@ public abstract class BaseAgent {
                     String stepResult = step();
                     String result = "Step " + stepNumber + ": " + stepResult;
                     results.add(result);
-                    // 输出当前每一步的结果到 SSE
-                    sseEmitter.send(result);
+                    // 推送给前端：直接推本步内容（含模型回复），不再强行加 Step 前缀刷屏
+                    if (StrUtil.isNotBlank(stepResult)) {
+                        sseEmitter.send(stepResult);
+                    }
                 }
                 // 检查是否超出步骤限制
                 if (currentStep >= maxSteps) {

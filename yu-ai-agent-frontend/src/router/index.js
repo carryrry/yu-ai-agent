@@ -27,6 +27,15 @@ const routes = [
       title: 'AI超级智能体 - 鱼皮AI超级智能体应用平台',
       description: 'AI超级智能体是鱼皮AI超级智能体应用平台的全能助手，能解答各类专业问题，提供精准建议和解决方案'
     }
+  },
+  {
+    path: '/cs-desk',
+    name: 'CsDesk',
+    component: () => import('../views/CsDesk.vue'),
+    meta: {
+      title: '人工客服工作台 - 鱼皮AI超级智能体应用平台',
+      description: '人工客服接收用户工单并一对一处理'
+    }
   }
 ]
 

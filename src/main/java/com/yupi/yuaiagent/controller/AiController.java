@@ -5,6 +5,7 @@ import com.yupi.yuaiagent.app.LoveApp;
 import jakarta.annotation.Resource;
 import org.springframework.ai.chat.model.ChatModel;
 import org.springframework.ai.tool.ToolCallback;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.MediaType;
 import org.springframework.http.codec.ServerSentEvent;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -26,7 +27,8 @@ public class AiController {
     private ToolCallback[] allTools;
 
     @Resource
-    private ChatModel dashscopeChatModel;
+    @Qualifier("ollamaChatModel")
+    private ChatModel ollamaChatModel;
 
     /**
      * 同步调用 AI 恋爱大师应用
@@ -49,7 +51,16 @@ public class AiController {
      */
     @GetMapping(value = "/love_app/chat/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
     public Flux<String> doChatWithLoveAppSSE(String message, String chatId) {
+        // 普通对话（未接 RAG），便于对比
         return loveApp.doChatByStream(message, chatId);
+    }
+
+    /**
+     * SSE：本地向量库 RAG + 本地 Ollama 回答
+     */
+    @GetMapping(value = "/love_app/chat/rag/sse", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    public Flux<String> doChatWithLoveAppRagSSE(String message, String chatId) {
+        return loveApp.doChatWithRagByStream(message, chatId);
     }
 
     /**
@@ -99,7 +110,7 @@ public class AiController {
      */
     @GetMapping("/manus/chat")
     public SseEmitter doChatWithManus(String message) {
-        YuManus yuManus = new YuManus(allTools, dashscopeChatModel);
+        YuManus yuManus = new YuManus(allTools, ollamaChatModel);
         return yuManus.runStream(message);
     }
 }

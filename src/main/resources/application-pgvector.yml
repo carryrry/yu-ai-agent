@@ -1,0 +1,20 @@
+# 启用方式：spring.profiles.active 中加入 pgvector
+# 先启动：docker compose up -d
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/yu_ai_agent
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+
+app:
+  rag:
+    pgvector:
+      # nomic-embed-text = 768；若改用 DashScope embedding 可改为 1536
+      dimensions: 768
+      schema-name: public
+      table-name: love_app_vector_store
+      # true=表空时才灌库；重启不会重复 embedding
+      skip-if-not-empty: true

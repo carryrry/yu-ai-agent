@@ -7,7 +7,7 @@
 [![Spring AI](https://img.shields.io/badge/Spring%20AI-Agent%20%26%20MCP-6DB33F.svg)](https://spring.io/projects/spring-ai)
 [![LangChain4j](https://img.shields.io/badge/LangChain4j-RAG%20%26%20Tools-blue.svg)](https://github.com/langchain4j/langchain4j)
 
-[项目介绍](#-项目介绍) · [核心功能](#-核心功能) · [技术架构](#-技术架构) · [仓库结构](#-仓库结构) · [学习大纲](#-学习大纲) · [准备工作与生态资源](#-准备工作与生态资源) · [常见问题](#-常见问题) · [加入系统学习](#-加入系统学习)
+[本地使用手册](./使用手册.md) · [项目介绍](#-项目介绍) · [核心功能](#-核心功能) · [技术架构](#-技术架构) · [仓库结构](#-仓库结构) · [学习大纲](#-学习大纲) · [准备工作与生态资源](#-准备工作与生态资源) · [常见问题](#-常见问题) · [加入系统学习](#-加入系统学习)
 
 > 本仓库为教学实战项目，在 [编程导航 AI 超级智能体课程主页](https://www.codefather.cn/course/1915010091721236482) 提供完整视频教程、配套文字笔记、简历写法参考、面试题解与 1 对 1 答疑服务，帮助你真正把企业级 AI 开发技术学透并转化为求职竞争力。欢迎直接通过 [编程导航会员通道](https://www.codefather.cn/vip) 加入系统学习，也可以先前往 B 站观看 [项目整体介绍视频](https://www.bilibili.com/video/BV1UoLezKEbm) 与 [第一期免费公开课](https://www.bilibili.com/video/BV1Eq5DzcE9o)。
 
@@ -92,6 +92,8 @@ yu-ai-agent/
 ├── src/                         # Spring Boot 3 + Spring AI 核心后端源码（恋爱大师、RAG、工具集、YuManus）
 ├── yu-ai-agent-frontend/        # Vue 前端交互项目（支持流式对话与智能体任务展示）
 ├── yu-image-search-mcp-server/  # 独立开发的图片搜索 MCP 服务端工程
+├── yu-map-mcp-server/           # 约会地图 MCP 服务端工程
+├── 使用手册.md                  # 本地启动前端、后端、MCP 的操作说明
 ├── pom.xml                      # Maven 依赖与构建配置
 └── Dockerfile                   # 容器化镜像构建配置，适配 Serverless 与云端部署
 ```

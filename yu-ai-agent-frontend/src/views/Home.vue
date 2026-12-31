@@ -34,6 +34,19 @@
           <span class="btn-icon">→</span>
         </div>
       </div>
+
+      <div class="app-card" @click="navigateTo('/cs-desk')">
+        <div class="card-glow"></div>
+        <div class="app-icon desk-icon">🎧</div>
+        <div class="app-info">
+          <div class="app-title">人工客服工作台</div>
+          <div class="app-desc">接收用户工单，一对一人工处理</div>
+        </div>
+        <div class="app-button">
+          <span class="btn-text">进入工作台</span>
+          <span class="btn-icon">→</span>
+        </div>
+      </div>
     </div>
     
     <div class="cyber-circles">
@@ -270,6 +283,11 @@ const navigateTo = (path) => {
 .robot-icon {
   background: linear-gradient(135deg, #00b2ff, #4f56ff);
   box-shadow: 0 0 20px rgba(0, 178, 255, 0.5);
+}
+
+.desk-icon {
+  background: linear-gradient(135deg, #22c55e, #0ea5e9);
+  box-shadow: 0 0 20px rgba(14, 165, 233, 0.5);
 }
 
 .app-info {
